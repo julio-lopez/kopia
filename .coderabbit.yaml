@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+early_access: false
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - .github/copilot-instructions.md
+tone_instructions: |
+  - Focus on correctness, security, architecture, error handling and observability
+  - Optimize clarity, ease of understanding and maintainability
+  - Prefer short, actionable comments and minimal patches
+reviews:
+  profile: chill
+  # PR description
+  high_level_summary: false
+  high_level_summary_in_walkthrough: false
+  high_level_summary_placeholder: "@coderabbitai summary"
+  # Review settings
+  auto_review:
+    enabled: true<
+    drafts: false
+    base_branches:
+      - .*
+    ignore_usernames:
+      - "dependabot"
+      - "dependabot[bot]"
+    ignore_title_keywords:
+      - "DO NOT REVIEW"
+  enable_prompt_for_ai_agents: true
+  path_filters:
+    - "!**/generated/**"
+    - "!**/mocks/**"
+  # Spam settings
+  review_status: false
+  review_details: false
+  commit_status: true
+  in_progress_fortune: false
+  # Walkthrough settings
+  collapse_walkthrough: false
+  poem: false
+  changed_files_summary: false
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  assess_linked_issues: false
+  related_issues: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
+  pre_merge_checks:
+    docstrings:
+      mode: off
+    issue_assessment:
+      mode: off
+    title:
+      mode: off
+    description:
+      mode: off
+  finishing_touches:
+    docstrings:
+      enabled: false
+    unit_tests:
+      enabled: false
+  tools:
+    golangci-lint:
+      enabled: true
+# Chat settings
+chat:
+  auto_reply: true
+  art: false
