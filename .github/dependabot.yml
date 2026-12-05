@@ -55,3 +55,4 @@ updates:
       all:
         patterns:
         - "*"
+    target-branch: "upstream"
