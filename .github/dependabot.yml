@@ -2,16 +2,16 @@ version: 2
 updates:
   - package-ecosystem: gomod
     directory: "/"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 10
     schedule:
-      interval: weekly
-      day: sunday
-      # UTC
-      time: "12:17"
+      interval:       "cron"
+      # every other monday between 9 and 9:59 UTC
+      cronjob: "~ 9 * * mon#1,mon#3,mon#5"
     allow:
       - dependency-type: "all"
     cooldown:
       default-days: 4
+    target-branch: "dev"
     ignore:
       # htmluibuild is explicitly updated by us
       - dependency-name: "github.com/kopia/htmluibuild"
@@ -41,9 +41,13 @@ updates:
     directory: "/"
     open-pull-requests-limit: 5
     schedule:
-      interval: monthly
+      interval: "cron"
+      # every 2 months
+      cronjob: "~ 4 1 */2 *"
+      timezone: "America/Los_Angeles"
     cooldown:
       default-days: 4
+    target-branch: "dev"
     groups:
       github-actions:
         patterns:
@@ -57,7 +61,7 @@ updates:
     allow:
       - dependency-type: "all"
     schedule:
-      interval: monthly
+      interval: quarterly
     cooldown:
       default-days: 7
     groups:
@@ -70,7 +74,7 @@ updates:
   - package-ecosystem: docker
     directory: "/tools/docker/"
     schedule:
-      interval: monthly
+      interval: quarterly
     cooldown:
       default-days: 4
     groups:
